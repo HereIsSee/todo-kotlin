@@ -19,7 +19,17 @@ fun main() {
                 "1" -> {
                     print("Enter task: ")
                     val text = readLine().orEmpty()
-                    repo.addTask(text)
+
+                    println("Select priority: 1=LOW, 2=NORMAL, 3=HIGH")
+                    val priority = when (readLine()?.trim()) {
+                        "1" -> Priority.LOW
+                        "2" -> Priority.NORMAL
+                        "3" -> Priority.HIGH
+                        else -> Priority.NORMAL
+                    }
+
+                    val todo = repo.addTask(text, priority)
+                    println("Added: $todo")
                 }
                 "2" -> {
                     print("Enter task ID: ")
