@@ -12,8 +12,8 @@ fun main() {
             println("2. Mark task done")
             println("3. Delete task")
             println("4. Show tasks (All/Active/Done)")
-            println("5. Exit")
-            print("Choose: ")
+            println("5. Change task priority")
+            println("6. Exit")
 
             when (readLine()?.trim()) {
                 "1" -> {
@@ -51,7 +51,29 @@ fun main() {
                     }
                     repo.filterTasks(filter).forEach { println(it) }
                 }
-                "5" -> break
+                "5" -> {
+                    print("Enter task ID to change priority: ")
+                    val id = readLine()?.toIntOrNull()
+                    if (id != null) {
+                        println("Select new priority: 1=LOW, 2=NORMAL, 3=HIGH")
+                        val newPriority = when (readLine()?.trim()) {
+                            "1" -> Priority.LOW
+                            "2" -> Priority.NORMAL
+                            "3" -> Priority.HIGH
+                            else -> {
+                                println("Invalid choice, keeping current priority")
+                                null
+                            }
+                        }
+                        if (newPriority != null) {
+                            val changed = repo.changePriority(id, newPriority)
+                            println(if (changed) "Priority updated." else "Task not found.")
+                        }
+                    } else {
+                        println("Invalid ID")
+                    }
+                }
+                "6" -> break
                 else -> println("Invalid choice")
             }
         }

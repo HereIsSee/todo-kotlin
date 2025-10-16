@@ -28,6 +28,17 @@ class TodoRepository {
         Filter.DONE -> tasks.filter { it.isDone }
     }
 
+    fun changePriority(id: Int, newPriority: Priority): Boolean {
+        val index = tasks.indexOfFirst { it.id == id }
+        return if (index >= 0) {
+            tasks[index] = tasks[index].copy(priority = newPriority)
+            true
+        } else {
+            false
+        }
+    }
+
+
     fun countDone() = tasks.count { it.isDone }
     fun countTotal() = tasks.size
 }
