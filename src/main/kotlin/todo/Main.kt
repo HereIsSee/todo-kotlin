@@ -1,0 +1,52 @@
+package todo
+
+import kotlin.system.measureTimeMillis
+
+fun main() {
+    val repo = TodoRepository()
+
+    val time = measureTimeMillis {
+        while (true) {
+            println("\nTODO APP")
+            println("1. Add task")
+            println("2. Mark task done")
+            println("3. Delete task")
+            println("4. Show tasks (All/Active/Done)")
+            println("5. Exit")
+            print("Choose: ")
+
+            when (readLine()?.trim()) {
+                "1" -> {
+                    print("Enter task: ")
+                    val text = readLine().orEmpty()
+                    repo.addTask(text)
+                }
+                "2" -> {
+                    print("Enter task ID: ")
+                    val id = readLine()?.toIntOrNull()
+                    if (id != null) repo.markDone(id) else println("Invalid ID")
+                }
+                "3" -> {
+                    print("Enter task ID: ")
+                    val id = readLine()?.toIntOrNull()
+                    if (id != null) repo.deleteTask(id) else println("Invalid ID")
+                }
+                "4" -> {
+                    println("Choose filter: 1=ALL, 2=ACTIVE, 3=DONE")
+                    val filter = when (readLine()) {
+                        "1" -> Filter.ALL
+                        "2" -> Filter.ACTIVE
+                        "3" -> Filter.DONE
+                        else -> Filter.ALL
+                    }
+                    repo.filterTasks(filter).forEach { println(it) }
+                }
+                "5" -> break
+                else -> println("Invalid choice")
+            }
+        }
+    }
+
+    println("Program finished. ${repo.countTotal()} tasks total, ${repo.countDone()} done.")
+    println("Execution took ${time}ms")
+}
